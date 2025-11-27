@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCC Roma - Historique des Transactions</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bcc-green': '#2C6636',
+                        'bcc-blue': '#0B2775',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="components/navbar.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar fixe -->
+    <nav class="bg-white shadow flex items-center justify-between px-6 py-3 sticky top-0 z-50">
+        <!-- Logo à gauche -->
+        <div class="flex items-center">
+            <img src="logo.png" alt="BCC Roma Logo" class="h-12">
+        </div>
+        <!-- Bouton déconnexion à droite -->
+        <div>
+            <button id="logoutBtn" class="bg-bcc-blue text-white px-4 py-2 rounded hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-bcc-blue">
+                Déconnexion
+            </button>
+        </div>
+    </nav>
+    
+    <custom-navbar></custom-navbar>
+    
+    <div class="container mx-auto p-4 mt-4">
+        <h1 class="text-2xl font-bold text-bcc-blue mb-6">Historique des Transactions</h1>
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="p-4 border-b flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <label for="startDate" class="block text-sm font-medium text-gray-700">De</label>
+                        <input type="date" id="startDate" class="mt-1 block px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bcc-blue focus:border-bcc-blue">
+                    </div>
+                    <div>
+                        <label for="endDate" class="block text-sm font-medium text-gray-700">À</label>
+                        <input type="date" id="endDate" class="mt-1 block px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bcc-blue focus:border-bcc-blue">
+                    </div>
+                    <button class="mt-6 px-4 py-2 bg-bcc-blue text-white rounded-md hover:bg-blue-800">
+                        Filtrer
+                    </button>
+                </div>
+                <button class="px-4 py-2 border border-bcc-blue text-bcc-blue rounded-md hover:bg-blue-50">
+                    <i data-feather="download" class="w-4 h-4 mr-2"></i>
+                    Exporter
+                </button>
+            </div>
+            
+            <div class="divide-y">  
+                <div class="p-4 hover:bg-gray-50">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-medium">Virement interne – Ajustement annuel</p>
+                            <p class="text-sm text-gray-500">10/05/2007</p>
+                            <p class="text-sm text-gray-500">Réf: HER-2007-15642</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-bcc-green font-bold">+ 151 €</p>
+                            <p class="text-sm text-gray-500">Solde: 1.236.089 €</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 hover:bg-gray-50">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-medium">Frais de gestion</p>
+                            <p class="text-sm text-gray-500">01/07/2007</p>
+                            <p class="text-sm text-gray-500">Réf: FRAIS-2007-07</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-red-600 font-bold">- 120 €</p>
+                            <p class="text-sm text-gray-500">Solde: 1.235.938 €</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 hover:bg-gray-50">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-medium">Frais de tenue de compte</p>
+                            <p class="text-sm text-gray-500">01/07/2007</p>
+                            <p class="text-sm text-gray-500">Réf: FRAIS-2007-07</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-red-600 font-bold">- 120 €</p>
+                            <p class="text-sm text-gray-500">Solde: 1.236.058 €</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 hover:bg-gray-50">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-medium">Intérêts créditeurs</p>
+                            <p class="text-sm text-gray-500">01/05/2007</p>
+                            <p class="text-sm text-gray-500">Réf: INT-2017-05</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-bcc-green font-bold">+ 89 €</p>
+                            <p class="text-sm text-gray-500">Solde: 1.236.178 €</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t flex justify-between items-center">
+                <p class="text-sm text-gray-500">Affichage de 1 à 4 sur 4 transactions</p>
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 border rounded-md text-gray-700 bg-gray-100" disabled>
+                        Précédent
+                    </button>
+                    <button class="px-3 py-1 border rounded-md text-gray-700 bg-gray-100" disabled>
+                        Suivant
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show blocked account modal
+            showBlockedAccountModal();
+            
+            // Add blinking red bar
+            createBlinkingRedBar();
+            
+            feather.replace();
+        });
+    </script>
+</body>
+</html>

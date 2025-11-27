@@ -1,0 +1,54 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCC Roma - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bank-red py-4 px-6">
+                <h1 class="text-white text-2xl font-bold flex items-center">
+                    <i data-feather="lock" class="mr-2"></i> 
+                    <img src="logo.png" alt="BCC Roma Logo" class="h-12">
+                    <!-- Texte "BCC Roma" supprimé -->
+                </h1>
+            </div>
+            
+            <div class="p-6">
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label for="userId" class="block text-sm font-medium text-gray-700">Identifiant</label>
+                        <input type="text" id="userId" name="userId" required 
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bank-red focus:border-bank-red">
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe</label>
+                        <input type="password" id="password" name="password" required 
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-bank-red focus:border-bank-red">
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bank-red hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                            Se connecter
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="errorMessage" class="mt-4 hidden text-sm text-red-600">
+                    <i data-feather="alert-circle" class="inline mr-2"></i>
+                    <span>Veuillez vérifier les informations saisies</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+ 
